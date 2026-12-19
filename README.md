@@ -4,6 +4,8 @@ Night Shift Repo Health Crew is a starter for an overnight repository-health shi
 
 This is the project starter, not a completed hackathon submission. A real six-hour run, SonarQube Cloud quality-gate result, Tirion build/demo evidence, and the final video still need to be produced by the team.
 
+For the project's goals, the relationship to the separate League analysis project, and the hackathon evidence still required, see [Project Context](docs/PROJECT_CONTEXT.md).
+
 ## Requirements
 
 - Node.js `22.18.0` or later.
