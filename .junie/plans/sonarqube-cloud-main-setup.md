@@ -43,14 +43,14 @@ The repository has the required Sonar project variables and protected analysis t
 - Add Actions repository variable `SONAR_ORGANIZATION` using the exact organization identifier shown by SonarQube Cloud.
 - Add Actions repository secret `SONAR_TOKEN` with a SonarQube analysis token; do not commit or print its value.
 
-### * Step 3: Run the main-branch quality workflow
+### ! Step 3: Run the main-branch quality workflow
 The `Quality checks` workflow completes its tests and performs a Sonar scan for `main`.
 
 - Push a reviewed commit to `main`, or manually dispatch `Quality checks` from GitHub Actions.
 - Verify the `tests` job passes its `npm ci`, `npm run check`, and `npm test` steps before expecting Sonar to run.
 - Verify the `sonar` job runs rather than being skipped, then check the corresponding SonarQube Cloud analysis for the main-branch result.
 
-###   Step 4: Resolve failures and confirm the gate
+### * Step 4: Resolve failures and confirm the gate
 SonarQube Cloud reports a passing quality gate on `main`, with the successful workflow run retained as evidence.
 
 - If Sonar is skipped, verify `SONAR_PROJECT_KEY` is configured as a repository Actions variable and the workflow is running in the correct repository.
