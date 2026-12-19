@@ -44,6 +44,33 @@ test("a saved checkpoint resumes with its original input instead of starting ove
   }
 });
 
+test("a saved checkpoint without workflow input fails without calling the runner", async () => {
+  const directory = createTestDirectory();
+  try {
+    const checkpointFile = join(directory, "checkpoint.json");
+    writeJsonAtomic(checkpointFile, { phase: "after_superstep", state: {} });
+    const calls = [];
+    const runner = {
+      run: async (...args) => calls.push({ method: "run", args }),
+      resume: async (...args) => calls.push({ method: "resume", args })
+    };
+
+    await assert.rejects(
+      runOrResumeWorkflow({
+        runner,
+        workflow: { name: "review" },
+        checkpointFile,
+        input: { input: { snapshotText: "new snapshot" } }
+      }),
+      { message: `Saved Omega checkpoint has no workflow input: ${checkpointFile}` }
+    );
+
+    assert.deepEqual(calls, []);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
 test("a new workflow starts when no checkpoint exists", async () => {
   const directory = createTestDirectory();
   try {
