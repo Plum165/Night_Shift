@@ -10,8 +10,9 @@
   "scripts": {
     "start": "npm run shift --",
     "shift": "node scripts/check-runtime.mjs && node --env-file-if-exists=.env src/shift.mjs",
+    "analyze:league": "node scripts/check-runtime.mjs && node --env-file-if-exists=.env src/league-analysis.mjs",
     "test": "node --test",
-    "check": "node --check src/shift.mjs && node --check src/agents.mjs && node --check src/persistence.mjs && node --check src/repo-snapshot.mjs && node --check src/workflow-execution.mjs && node --check scripts/check-runtime.mjs",
+    "check": "node --check src/shift.mjs && node --check src/agents.mjs && node --check src/persistence.mjs && node --check src/repo-snapshot.mjs && node --check src/workflow-execution.mjs && node --check src/league-summary.mjs && node --check src/league-analysis.mjs && node --check scripts/check-runtime.mjs",
     "doctor": "node scripts/check-runtime.mjs"
   },
   "dependencies": {

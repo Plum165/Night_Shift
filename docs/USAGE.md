@@ -22,6 +22,8 @@ npm run shift -- --once
 
 The default model is `openai:gpt-4o-mini`; set its API key in `.env`. Change `OMEGA_MODEL` and supply the matching provider key to use another supported model.
 
+For the optional League summary analysis command, use an external pipeline summary and output location; see [`LEAGUE_ANALYSIS.md`](LEAGUE_ANALYSIS.md). It is isolated from the resumable shift so League-derived inputs and reports are not stored under `runs/`.
+
 ## Pull-the-plug test
 
 1. Start a shift and wait until the JSONL log records a workflow checkpoint.

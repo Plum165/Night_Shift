@@ -1,6 +1,6 @@
 # Night Shift: Repository Health Crew
 
-Night Shift Repo Health Crew is a starter for an overnight repository-health shift designed to be built with Tirion and powered by Omega. Two specialist agents review a bounded, read-only snapshot: the Repository Auditor identifies evidence-backed maintenance risks, then the Documentation Drift Reviewer checks whether the docs match the code. Their checkpointed run produces a morning report and a Tirion handoff; agents do not edit or merge repository files.
+Night Shift Repo Health Crew is a starter for an overnight repository-health shift designed to be built with Tirion and powered by Omega. Two specialist agents review a bounded, read-only snapshot: the Repository Auditor identifies evidence-backed maintenance risks, then the Documentation Drift Reviewer checks whether the docs match the code. Their checkpointed run produces a morning report and a Tirion handoff; agents do not edit or merge repository files. An optional, separate League Data Analyst can summarize a bounded report from an external League pipeline without reading feed files or writing derived results into this repository.
 
 This is the project starter, not a completed hackathon submission. A real six-hour run, SonarQube Cloud quality-gate result, Tirion build/demo evidence, and the final video still need to be produced by the team.
 
@@ -40,6 +40,10 @@ For a quick single-cycle smoke run, use `npm run shift -- --once`. That is not e
 5. A human confirms findings, uses Tirion for any change, runs checks, and waits for SonarQube Cloud's quality gate before considering a merge.
 
 Agent output can be wrong. Reports must be checked against the cited source files; nothing is automatically committed, pushed, or merged.
+
+## Optional League data analysis
+
+Generate a versioned JSON summary with the external League pipeline, then run `npm run analyze:league -- --summary <absolute-external-json-path> --output <absolute-external-report-path>`. Both paths must be outside this repository; the summary is size-limited, and the report destination must not already exist. The analysis is a one-shot Omega run and does not use or write the resumable `runs/` checkpoints. See [`docs/LEAGUE_ANALYSIS.md`](docs/LEAGUE_ANALYSIS.md) for the schema, safety boundary, and a synthetic example. Only provide information approved for the configured model provider; all findings need human review.
 
 ## SonarQube Cloud
 
