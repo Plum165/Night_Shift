@@ -1,90 +1,60 @@
-# Hackathon Submission Template 
+# Night Shift: Repository Health Crew
 
-Template for all users
+Night Shift Repo Health Crew is a starter for an overnight repository-health shift designed to be built with Tirion and powered by Omega. Two specialist agents review a bounded, read-only snapshot: the Repository Auditor identifies evidence-backed maintenance risks, then the Documentation Drift Reviewer checks whether the docs match the code. Their checkpointed run produces a morning report and a Tirion handoff; agents do not edit or merge repository files.
 
----
+This is the project starter, not a completed hackathon submission. A real six-hour run, SonarQube Cloud quality-gate result, Tirion build/demo evidence, and the final video still need to be produced by the team.
 
-## 📂 Repository Structure
+## Requirements
+
+- Node.js `22.18.0` or later.
+- An Omega-supported model provider and its API key (the example uses OpenAI).
+- Tirion installed for the team's reviewed change handoff; this starter does not invoke Tirion automatically.
+- A public GitHub repository connected to SonarQube Cloud for the judging requirements.
+
+## Setup
+
+```powershell
+npm install
+Copy-Item .env.example .env
 ```
-├── assets/
-│   └── README.md
-├── demo/
-│   ├── OVERVIEW.md
-│   └── README.md
-├── docs/
-│   ├── ACKNOWLEDGEMENTS.md
-│   ├── SETUP.md
-│   ├── TEAM.md
-│   └── USAGE.md
-├── scripts/
-│   └── README.md
-├── src/
-│   └── README.md
-│   └── backend/
-│   └── frontend/
 
-├── vendor/
-│   └── README.md
-├── .dockerignore
-├── .editorconfig
-├── .gitattributes
-├── .gitignore
-├── Dockerfile
-├── LICENSE
-└── README.md
+Set `OPENAI_API_KEY` in `.env`, or change `OMEGA_MODEL` and supply the matching provider credentials. Never commit `.env`.
+
+```powershell
+npm run check
+npm test
+npm run doctor
+npm run shift -- --duration-hours 6 --interval-minutes 30
 ```
----
 
-### 🔹 Description of Each Folder/File
+The worker reviews this repository by default. To review another local checkout, pass `--repo C:\path\to\repository`. It records timestamped events, atomic workflow checkpoints, reports, and Tirion handoffs under `runs/`. Press `Ctrl+C` to simulate a process interruption; rerun the same command to resume the active shift from its saved checkpoint. A running shift keeps its original deadline and repository path on restart.
 
-- **assets/**  
-    All assets used by your project such as **images**, **audio files**, **3D models**, **datasets** and so-on, should be placed in this folder.
+For a quick single-cycle smoke run, use `npm run shift -- --once`. That is not evidence of the required six-hour run.
 
-- **demo/**  
-    Your **demo video**, **PowerPoint presentation**, **Overview readme doc** and or any **examples** should be placed in this folder.
+## Agent workflow and safety
 
-- **docs/**  
-    Contains essential documentation about your team and project (these must be written by you):
-    - `ACKNOWLEDGEMENTS.md` → References all third-party libraries and sources used
-    - `SETUP.md` → Instructions for installing dependencies and running the project  
-    - `TEAM.md` → Team member names, roles, and contact info  [if worked with people]
-    - `USAGE.md` → Instructions for using or testing the project 
+1. The host collects up to 35 text files (up to 5 KB per file), excluding environment files, symlinks, dependency/build folders, `vendor/`, and generated `runs/` data; it redacts common inline key, token, password, and authorization assignments.
+2. Omega runs the repository audit step, checkpoints it to disk, and passes its result and the same snapshot to the documentation reviewer.
+3. Each checkpoint is written atomically before the next workflow step; after a crash, Omega resumes the unfinished step rather than replaying completed steps.
+4. The host writes a JSONL activity log, a morning report, and a Tirion prompt handoff. The handoff is a proposal for a person to review, not an automatic patch.
+5. A human confirms findings, uses Tirion for any change, runs checks, and waits for SonarQube Cloud's quality gate before considering a merge.
 
-- **scripts/**  
-    All **utility**, **automation** and **project-management** scripts should be placed in this folder.
+Agent output can be wrong. Reports must be checked against the cited source files; nothing is automatically committed, pushed, or merged.
 
-- **src/**  
-    All source code files should be placed in this folder. You may organize this folder as needed (e.g., `backend/`, `frontend/`, `lib/`, `source/` and or `include/` folders and so on).
+## SonarQube Cloud
 
-- **vendor/**  
-    All third-party libraries, code and or submodules should be placed in this folder along **with the appropriate licensing and or references**. If you are not able to link the modules from this folder to your codebase properly, you may put the third-party modules inside the `src/` folder with the rest of your code however, it **must be made clear** which modules are **third-party**, along with their **licensing**.
-    Since many tech-stacks already use package managers, this `vendor/` folder is for self-included libraries, dependencies and submodules. **Auto-generated** dependency folders like `node_modules/` or `nuget/` should ideally be ignored by `.gitignore`.
+The GitHub workflow always runs the Node checks. After importing the public repository into SonarQube Cloud, add repository variable `SONAR_PROJECT_KEY`, repository variable `SONAR_ORGANIZATION`, and repository secret `SONAR_TOKEN`. The Sonar job is skipped until `SONAR_PROJECT_KEY` is configured; it waits for the quality gate once enabled. Confirm the gate is passing on `main` before submission.
 
-- **.dockerignore**  
-    Excludes build artifacts and other non-essential files from the Docker image. *You may delete this file if you do not plan on using Docker.*
+## Team
 
-- **.editorconfig**  
-    Standardizes indentation, line endings, and character encoding across editors and platforms. It is **highly recommended** that you use a text editor/IDE that supports **.editorconfig**.
+This repo is prepared for three contributors. See [`docs/TEAM.md`](docs/TEAM.md); the two teammate names and contacts remain to be filled in.
 
-- **.gitattributes**  
-    Ensures consistent handling of line endings, text, and binary files across different operating systems.
+## Hackathon evidence checklist
 
-- **.gitignore**  
-    Ignores build artifacts, OS files, IDE configs, and other non-essential files to keep the repository clean.
+- [ ] Use Tirion during project implementation and capture that in the demo.
+- [ ] Connect this public repo to SonarQube Cloud and pass the main-branch quality gate.
+- [ ] Run the worker unattended for at least six hours and retain the actual `runs/` logs.
+- [ ] Demonstrate stopping and restarting mid-work; show that completed steps are not repeated.
+- [ ] Record a demo of three minutes or less and complete the sponsor feedback form.
 
-- **Dockerfile**  
-    A "quick start" template **Dockerfile** to serve as a blueprint for containerizing your project in a **Docker image**. *You may delete this file if you do not plan on using Docker.*
-
-- **LICENSE**  
-    Default license template for your submission (MIT recommended).
-    *You must add the names of your team members to this template.*
-
-- **README.md**  
-    This file
-
----
-
-
-
-- [Linkin Profile](https://www.linkedin.com/in/moegamatsamsodien/)
-- [Portfolio](https://moegamat-samsodien-portfolio.vercel.app/)
+See [`docs/USAGE.md`](docs/USAGE.md) for the pull-the-plug demo sequence and [`demo/OVERVIEW.md`](demo/OVERVIEW.md) for the presentation outline.

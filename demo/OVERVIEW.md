@@ -1,29 +1,20 @@
-> *This document serves as a template for you to write a **brief overview** of your project.*
+# Night Shift: Repository Health Crew
 
-# Project Overview
+## Summary
 
-## 🎯 Project Name
-``` c
-// TODO: Enter your project name here
-```
+Two Omega agents independently review a bounded repository snapshot for concrete maintenance risks and documentation drift. Omega checkpoints workflow progress to disk and records a timestamped log; the handover gives a human a safe starting point for Tirion-assisted fixes and SonarQube validation.
 
-## 🚀 Summary
-``` c
-// TODO: Write a short, high-level description of your
-// project (2–3 sentences).
-```
+## Demo sequence (three minutes maximum)
 
-## ✨ Key Features
-``` c
-// TODO: List key features.
-```
+1. Briefly show Tirion being used to build or refine this repository.
+2. Start the Omega shift and show the auditor and documentation reviewer in the run log.
+3. Stop the process mid-work, restart it, and show that Omega resumes from its saved checkpoint.
+4. Show the morning report/Tirion handoff, a reviewed diff, and the passing SonarQube Cloud quality gate.
 
-## 💡 Inspiration
-``` c
-// TODO: Briefly explain the motivation behind your project.
-```
+## Inspiration
 
-## 📌 Future Improvements
-``` c
-// TODO: Mention ideas or features you’d add if given more time.
-```
+Routine repository maintenance and documentation checks are easy to defer, but unattended code changes are difficult to trust. This project favors evidence-backed reports, durable progress, and explicit human review over silent edits.
+
+## Status
+
+The demo recording, real six-hour run log, SonarQube Cloud project link, Tirion build footage, and sponsor feedback form have not yet been added. Do not present this outline as completed evidence.

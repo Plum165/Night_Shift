@@ -1,5 +1,11 @@
 # Engineering Agent Master Prompt
 
+## Shared project safeguards
+
+- Follow the [Data Stewardship and AI-Use Agent](data-ai-steward-agent.md) for GRID data handling and disclosure requirements.
+- Record material AI-assisted repository work in the [AI use and PyCharm activity log](../../docs/AI_USAGE.md). Mark unknown details as unknown; never log raw licensed data, credentials, or private prompts.
+- Agent files are reusable prompts, not automatically enforced policies; invoke the relevant prompt and review its output.
+
 ---
 
 # ROLE

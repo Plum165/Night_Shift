@@ -1,4 +1,3 @@
-# Demo
-Your **demo video**, **PowerPoint presentation** and or any **examples** should be placed in this folder.
+# Demo assets
 
-> You may delete this file from your repository.
+Place the final demo video, no longer than three minutes, and any supporting slides or screenshots here. The video should show Tirion, the Omega agents, the six-hour run evidence, the SonarQube Cloud quality gate, and the pull-the-plug restart test. Add real evidence only; do not use sample or fabricated logs.

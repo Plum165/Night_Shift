@@ -1,0 +1,22 @@
+{
+  "name": "nightshift-repo-health",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A crash-safe Omega team for overnight repository health and documentation drift reviews.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "start": "npm run shift --",
+    "shift": "node scripts/check-runtime.mjs && node --env-file-if-exists=.env src/shift.mjs",
+    "test": "node --test",
+    "check": "node --check src/shift.mjs && node --check src/agents.mjs && node --check src/persistence.mjs && node --check src/repo-snapshot.mjs && node --check src/workflow-execution.mjs && node --check scripts/check-runtime.mjs",
+    "doctor": "node scripts/check-runtime.mjs"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.5.0",
+    "@future-agi/omega-memory": "1.5.0",
+    "@future-agi/omega-sdk": "1.5.0"
+  }
+}
